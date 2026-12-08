@@ -1,0 +1,4 @@
+model,rmse_mean,rmse_std,r2_mean,r2_std
+linear_regression,0.6446,0.0084,0.631,0.0063
+mean_baseline,1.0627,0.0084,-0.0029,0.0022
+mlp_64_32,0.1081,0.0049,0.9896,0.0008

@@ -1,0 +1,5 @@
+model,test_accuracy_mean,test_accuracy_std,macro_f1_mean,macro_f1_std
+cnn_2block,0.918,0.0012,0.9172,0.0013
+logistic_regression,0.8404,,0.8396,
+majority_class,0.1,,,
+mlp_256_128_64,0.8728,0.0038,0.8716,0.0037
