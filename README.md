@@ -32,7 +32,9 @@ The network comes within about 8% of the noise floor. A linear model cannot capt
 - **What the CNN fixes.** The CNN's gain is concentrated in the upper-body garments. Pullover F1 rises from 0.75 to 0.87 and coat from 0.78 to 0.87.
 - **What stays hard.** Shirt remains the hardest class for both models (F1 0.65 and 0.74). It is mostly confused with T-shirt/top, pullover and coat, which look alike at 28×28.
 - **Fully connected networks.** The MLP beats logistic regression by only about 3 points. Treating images as flat pixel vectors ignores spatial structure, which is what the CNN's convolutions exploit.
-- **Comparison with the coursework run.** The submitted coursework reported 88.2% for the MLP from a single 30-epoch run. Here, early stopping on validation loss (restoring the best epoch) gives 87.3% ± 0.4 across three seeds. The coursework model was overfitting (training accuracy 95.5%), and the multi-seed figure is the more reliable estimate.
+- **Comparison with the coursework run.** The submitted coursework reported 88.2% for the MLP from a single 30-epoch run. Here, early stopping on validation loss (best epoch restored) gives 87.3% ± 0.4 over three seeds. These are two different questions, kept apart:
+  - **Overfitting.** The coursework run reached 95.5% training accuracy against about 88.8% validation accuracy, so it was overfitting. Early stopping limits that, but here it also stopped training at epochs 8–11, which may be slightly *earlier* than the accuracy-optimal point, because validation loss can rise while validation accuracy is still flat.
+  - **Seed variation.** The ±0.4 point spread across seeds shows how much a single run can move. The 0.9-point gap to the coursework result is about 2.4 seed standard deviations, and it mixes the effects of seed, stopping rule and training length, so neither figure is "the" true accuracy. A fair summary is "about 87–88% for this MLP".
 
 ![Learning curves](results/figures/fmnist_learning_curves.png)
 
@@ -53,6 +55,7 @@ keras-neural-network-experiments/
 ├── README.md
 ├── requirements.txt
 ├── scripts/run_experiments.py      all experiments, tables and figures (add --quick for a smoke test)
+├── tests/test_data.py              data-generator checks (run by GitHub Actions)
 ├── results/tables/                 per-seed results, summaries, per-class F1
 ├── results/figures/                learning curves, confusion matrices
 └── original/coursework_notebook.ipynb   the coursework notebook (outputs from the original run)
@@ -62,10 +65,19 @@ keras-neural-network-experiments/
 
 ```bash
 pip install -r requirements.txt
-python scripts/run_experiments.py     # about 30 min on a 2-core CPU; Fashion-MNIST downloads automatically
+pytest -q tests                              # 3 fast checks of the data generator (no TensorFlow needed)
+python scripts/run_experiments.py --quick    # smoke test: 2 seeds, few epochs, 5,000 training images
+python scripts/run_experiments.py            # full run, about 30 min on a 2-core CPU
 ```
 
+The reported run used Python 3.13 with TensorFlow 2.22.0, scikit-learn 1.9.1, NumPy 2.5.3, pandas 3.0.5 and matplotlib 3.11.2. A `--quick` run writes to the same `results/` folder, so do not commit its output.
+
 **Execution status (8 Dec 2026).** The full script ran end-to-end with TensorFlow 2.22 on CPU, and every number above comes from that run (`results/tables/`). Exact values can vary slightly across hardware and TensorFlow versions.
+
+## Authorship and AI assistance
+
+- **Original coursework** (`original/`): my own MSc submission, prepared under the module's rules on AI use. Only the file paths and the personal random seed were changed for this repository.
+- **Post-assessment extension** (everything outside `original/`): the code, the re-analysis and this README were developed after assessment with **substantial assistance from Claude (Anthropic)**, working under my direction. I chose what to investigate, reviewed the code and outputs, and checked the reported numbers against the saved results, but I did not write all of this code independently.
 
 ## Data
 

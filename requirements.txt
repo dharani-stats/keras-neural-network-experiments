@@ -1,5 +1,6 @@
-numpy
-pandas
-matplotlib
-scikit-learn
+numpy>=2.0
+pandas>=2.0
+matplotlib>=3.8
+scikit-learn>=1.4
 tensorflow>=2.16
+pytest
